@@ -7,5 +7,12 @@
   "bundle": {
     "externalBin": [],
     "resources": {}
+  },
+  "app": {
+    "security": {
+      "capabilities": [
+        "mobile"
+      ]
+    }
   }
 }
