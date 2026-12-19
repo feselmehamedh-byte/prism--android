@@ -7,6 +7,10 @@ rust-version.workspace = true
 description = "Prism Download Manager"
 default-run = "prism"
 
+[lib]
+name = "prism_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [[bin]]
 name = "prism"
 path = "src/main.rs"
@@ -14,7 +18,13 @@ path = "src/main.rs"
 [build-dependencies]
 tauri-build = { version = "2.7", features = [] }
 
+# Tauri itself is shared by the Android library and desktop executable.
 [dependencies]
+tauri = { version = "2.12" }
+serde_json = { workspace = true }
+
+# Desktop shell and native integrations are deliberately excluded from Android.
+[target.'cfg(not(target_os = "android"))'.dependencies]
 prism-core = { workspace = true }
 prism-native-host = { path = "../../crates/prism-native-host" }
 prism-torrent = { path = "../../crates/prism-torrent" }
