@@ -6,7 +6,7 @@
   },
   "bundle": {
     "externalBin": [],
-    "resources": {}
+    "resources": []
   },
   "app": {
     "security": {
