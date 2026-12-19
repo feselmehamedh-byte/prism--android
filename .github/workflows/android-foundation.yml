@@ -50,6 +50,7 @@ jobs:
       - name: Initialize Tauri Android project
         run: npm run tauri --prefix app -- android init --ci --skip-targets-install
 
+      # The Android capability set is intentionally separate from desktop permissions.
       - name: Build arm64 APK
         run: npm run tauri --prefix app -- android build --ci --apk --target aarch64
 
