@@ -21,6 +21,7 @@ tauri-build = { version = "2.7", features = [] }
 # Tauri itself is shared by the Android library and desktop executable.
 [dependencies]
 tauri = { version = "2.12" }
+serde_json = { workspace = true }
 
 # Desktop shell and native integrations are deliberately excluded from Android.
 [target.'cfg(not(target_os = "android"))'.dependencies]
